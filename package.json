@@ -1,0 +1,31 @@
+{
+  "name": "auto-rebase-agent",
+  "version": "1.0.0",
+  "description": "MCP server that automatically discovers and rebases eligible GitLab Merge Requests",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "auto-rebase-agent": "dist/index.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "dev": "tsup --watch",
+    "test": "vitest --run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "fast-check": "^4.8.0",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.7"
+  }
+}

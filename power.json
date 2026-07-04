@@ -1,0 +1,50 @@
+{
+  "name": "auto-rebase-agent",
+  "displayName": "Auto-Rebase Agent",
+  "version": "1.0.0",
+  "description": "Automatically discovers and rebases eligible GitLab Merge Requests that aren't conflicted. Skips drafts, detects pairwise file conflicts, and rebases sequentially.",
+  "keywords": ["gitlab", "rebase", "merge-request", "mr", "auto-rebase", "ci", "merge", "conflict"],
+  "mcpServers": {
+    "auto-rebase-agent": {
+      "command": "node",
+      "args": ["${powerPath}/dist/index.js"],
+      "env": {
+        "GITLAB_URL": "${config:GITLAB_URL}",
+        "GITLAB_TOKEN": "${config:GITLAB_TOKEN}",
+        "GITLAB_PROJECT_PATH": "${config:GITLAB_PROJECT_PATH}",
+        "POLL_INTERVAL_SECONDS": "${config:POLL_INTERVAL_SECONDS:300}",
+        "AUTO_SCHEDULE": "${config:AUTO_SCHEDULE:false}"
+      }
+    }
+  },
+  "configuration": {
+    "GITLAB_URL": {
+      "type": "string",
+      "description": "GitLab instance URL (e.g., https://git.entaingroup.com)",
+      "required": true
+    },
+    "GITLAB_TOKEN": {
+      "type": "string",
+      "description": "GitLab Personal Access Token with 'api' scope",
+      "required": true,
+      "secret": true
+    },
+    "GITLAB_PROJECT_PATH": {
+      "type": "string",
+      "description": "Full project path (e.g., entain/trading/tradingtools/apps/USSportsTC)",
+      "required": true
+    },
+    "POLL_INTERVAL_SECONDS": {
+      "type": "string",
+      "description": "Seconds between auto-rebase cycles",
+      "required": false,
+      "default": "300"
+    },
+    "AUTO_SCHEDULE": {
+      "type": "string",
+      "description": "Set to 'true' for automatic mode, 'false' for manual-only",
+      "required": false,
+      "default": "false"
+    }
+  }
+}

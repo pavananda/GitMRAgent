@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "auto-rebase-agent": {
+      "command": "node",
+      "args": ["C:/Solutions/PersonalProjects/GitLabMrAganet/dist/index.js"],
+      "env": {
+        "GITLAB_URL": "https://git.entaingroup.com",
+        "GITLAB_TOKEN": "glpat-PcgFKAeNjKS4xe-ULrRAO286MQp1OjEyagk.01.0z0rk0wwy",
+        "GITLAB_PROJECT_PATH": "entain/trading/tradingtools/apps/USSportsTC"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "list_merge_requests",
+        "check_conflicts",
+        "get_status",
+        "trigger_rebase_cycle",
+        "rebase_single_mr"
+      ]
+    }
+  }
+}
