@@ -39,9 +39,9 @@ Configure via environment variables:
 
 | Variable | Required | Description | Default |
 |----------|----------|-------------|---------|
-| `GITLAB_URL` | Yes | GitLab instance URL (e.g., `https://git.entaingroup.com`) | — |
+| `GITLAB_URL` | Yes | GitLab instance URL (e.g., `https://github.com`) | — |
 | `GITLAB_TOKEN` | Yes | Personal or Project Access Token | — |
-| `GITLAB_PROJECT_PATH` | Yes | Project path (e.g., `entain/trading/tradingtools/apps/USSportsTC`) | — |
+| `GITLAB_PROJECT_PATH` | Yes | Project path (e.g., `XXXXXXX`) | — |
 | `POLL_INTERVAL_SECONDS` | No | Interval between rebase cycles | `300` |
 | `CONFIG_FILE_PATH` | No | Path to a JSON config file (env vars take precedence) | — |
 
@@ -49,9 +49,9 @@ Configure via environment variables:
 
 ```json
 {
-  "GITLAB_URL": "https://git.entaingroup.com",
+  "GITLAB_URL": "https://github.com",
   "GITLAB_TOKEN": "glpat-xxxxxxxxxxxx",
-  "GITLAB_PROJECT_PATH": "entain/trading/tradingtools/apps/USSportsTC",
+  "GITLAB_PROJECT_PATH": "XXXXXXXX",
   "POLL_INTERVAL_SECONDS": "300"
 }
 ```
@@ -61,9 +61,9 @@ Configure via environment variables:
 ### Running the MCP server
 
 ```bash
-GITLAB_URL=https://git.entaingroup.com \
+GITLAB_URL=https://github.com \
 GITLAB_TOKEN=glpat-xxxxxxxxxxxx \
-GITLAB_PROJECT_PATH=entain/trading/tradingtools/apps/USSportsTC \
+GITLAB_PROJECT_PATH= "XXXXXXXX"
 npm start
 ```
 
@@ -90,9 +90,9 @@ Add to your MCP configuration (e.g., Kiro, Claude Desktop):
       "command": "node",
       "args": ["path/to/auto-rebase-agent/dist/index.js"],
       "env": {
-        "GITLAB_URL": "https://git.entaingroup.com",
+        "GITLAB_URL": "https://github.com",
         "GITLAB_TOKEN": "glpat-xxxxxxxxxxxx",
-        "GITLAB_PROJECT_PATH": "entain/trading/tradingtools/apps/USSportsTC"
+        "GITLAB_PROJECT_PATH": "XXXXXX"
       }
     }
   }

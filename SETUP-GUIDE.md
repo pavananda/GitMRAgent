@@ -50,9 +50,9 @@ Add this content:
       "command": "node",
       "args": ["C:/Tools/auto-rebase-agent/index.js"],
       "env": {
-        "GITLAB_URL": "https://git.entaingroup.com",
+        "GITLAB_URL": "https://github.com",
         "GITLAB_TOKEN": "<your-token-here>",
-        "GITLAB_PROJECT_PATH": "entain/trading/tradingtools/apps/USSportsTC",
+        "GITLAB_PROJECT_PATH": "XXXXXXX",
         "POLL_INTERVAL_SECONDS": "300",
         "AUTO_SCHEDULE": "false"
       },
